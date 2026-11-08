@@ -41,6 +41,12 @@
       enable = true;
     };
 
+    # Should provide smoother gaming performance, when the machine is busy.
+    services.scx = {
+      enable = true;
+      scheduler = "scx_lavd";
+    };
+
     bundles.unfreePackages = [
       "steam"
       "steam-unwrapped"
