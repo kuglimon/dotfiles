@@ -29,6 +29,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Daily-updated AI coding agents (claude-code etc.), nixpkgs lags behind.
+    # No nixpkgs follows on purpose: the numtide binary cache only hits when
+    # the nixpkgs revision matches theirs.
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+    };
+
     # Helper for managing tmux layouts. It's a monorepo and this allows me to
     # pull just one project from a subdirectory.
     rojekti = {

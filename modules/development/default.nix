@@ -161,6 +161,14 @@
 
     programs.zsh.enable = true;
 
+    # Prebuilt packages for the llm-agents flake input (claude-code etc.)
+    nix.settings = {
+      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-trusted-public-keys = [
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      ];
+    };
+
     bundles.unfreePackages = [
       "vagrant"
     ];
