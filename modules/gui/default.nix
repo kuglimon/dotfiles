@@ -84,7 +84,7 @@
             };
 
             home.pointerCursor = {
-              # size = 40;
+              enable = true;
               package = pkgs.capitaine-cursors;
               name = "capitaine-cursors";
             };
