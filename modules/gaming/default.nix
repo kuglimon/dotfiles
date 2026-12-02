@@ -42,9 +42,9 @@
     };
 
     # Should provide smoother gaming performance, when the machine is busy.
-    services.scx = {
+    services.scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
+      config.scheduler = "scx_lavd";
     };
 
     bundles.unfreePackages = [
