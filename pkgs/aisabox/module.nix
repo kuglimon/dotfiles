@@ -57,6 +57,13 @@ in
       description = "VM CPU cores";
     };
 
+    claudePackage = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.claude-code;
+      defaultText = lib.literalExpression "pkgs.claude-code";
+      description = "Claude Code package installed in the VM";
+    };
+
     extraPackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
       default = [ ];
@@ -101,7 +108,7 @@ in
     environment.systemPackages =
       with pkgs;
       [
-        claude-code
+        cfg.claudePackage
         git
         ripgrep
         fd

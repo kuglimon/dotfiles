@@ -4,6 +4,7 @@
 #
 {
   pkgs,
+  claude-code,
   defaultUser ? "kuglimon",
   defaultUid ? 1000,
 }:
@@ -103,6 +104,10 @@ pkgs.writeShellApplication {
       ];
 
       $DEFAULT_CONFIG
+
+      # Use the host's claude-code, otherwise the VM gets whatever version the
+      # nixpkgs nixos-shell evaluates with happens to have.
+      claude-vm.claudePackage = builtins.storePath "${claude-code}";
 
       nixos-shell.mounts.extraMounts = {
         "/project" = {
