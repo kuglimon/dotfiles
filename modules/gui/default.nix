@@ -155,7 +155,8 @@
         ];
       };
 
-    # TODO(tatu): Why does NixOS recommend enabling this?
+    # Enable pipewire to request realtime priority on its threads. Otherwise
+    # audio might pop and crackle during high load.
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;
