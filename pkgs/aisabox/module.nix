@@ -160,6 +160,14 @@ in
         "claude-code"
       ];
 
+    # ── Transcript retention ──────────────────────────────────────
+    # The VM mounts the host's ~/.claude, so its cleanup deletes the host's
+    # transcripts too. Match the host's one-year retention, or a VM session
+    # on the 30-day default would prune them.
+    environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+      cleanupPeriodDays = 365;
+    };
+
     # ── Protect .git read-only ────────────────────────────────────
     systemd.services.protect-git = lib.mkIf cfg.gitReadOnly {
       description = "Remount .git read-only";
