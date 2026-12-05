@@ -161,6 +161,13 @@
 
     programs.zsh.enable = true;
 
+    # Agent transcripts are the factory's record of what every agent did.
+    # Claude Code deletes them after 30 days by default; keep a year. Managed
+    # settings win over ~/.claude/settings.json, so /config can't undo it.
+    environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+      cleanupPeriodDays = 365;
+    };
+
     # Prebuilt packages for the llm-agents flake input (claude-code etc.)
     nix.settings = {
       extra-substituters = [ "https://cache.numtide.com" ];
