@@ -161,6 +161,11 @@ in
       claude
     '';
 
+    # The VM's disk lives in ephemeral temporary directory, so there is no old
+    # state to stay compatible with. Pinning a release only silences the
+    # warning.
+    system.stateVersion = lib.mkDefault "26.11";
+
     nix.settings.experimental-features = [
       "nix-command"
       "flakes"
