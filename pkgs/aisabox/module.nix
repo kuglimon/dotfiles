@@ -82,6 +82,18 @@ in
       description = "Enable socat WebSocket forwarding for host-side neovim";
     };
 
+    managedSettings = lib.mkOption {
+      type = (pkgs.formats.json { }).type;
+      default = { };
+      description = ''
+        Claude Code managed settings, written to
+        /etc/claude-code/managed-settings.json. Definitions from every module
+        merge, so a project can add its own keys without replacing the
+        transcript retention set here. Don't write that file through
+        environment.etc directly: it conflicts with this module.
+      '';
+    };
+
     gitReadOnly = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -164,9 +176,11 @@ in
     # The VM mounts the host's ~/.claude, so its cleanup deletes the host's
     # transcripts too. Match the host's one-year retention, or a VM session
     # on the 30-day default would prune them.
-    environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
-      cleanupPeriodDays = 365;
-    };
+    claude-vm.managedSettings.cleanupPeriodDays = lib.mkDefault 365;
+
+    environment.etc."claude-code/managed-settings.json".source =
+      (pkgs.formats.json { }).generate "managed-settings.json"
+        cfg.managedSettings;
 
     # ── Protect .git read-only ────────────────────────────────────
     systemd.services.protect-git = lib.mkIf cfg.gitReadOnly {
