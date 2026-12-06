@@ -166,6 +166,12 @@
     # settings win over ~/.claude/settings.json, so /config can't undo it.
     environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
       cleanupPeriodDays = 365;
+      # No co-author lines, PR footers or session links in commits and PRs.
+      attribution = {
+        commit = "";
+        pr = "";
+        sessionUrl = false;
+      };
     };
 
     # Prebuilt packages for the llm-agents flake input (claude-code etc.)

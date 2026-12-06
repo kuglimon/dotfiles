@@ -183,6 +183,13 @@ in
     # on the 30-day default would prune them.
     claude-vm.managedSettings.cleanupPeriodDays = lib.mkDefault 365;
 
+    # No co-author lines, PR footers or session links in commits and PRs.
+    claude-vm.managedSettings.attribution = lib.mkDefault {
+      commit = "";
+      pr = "";
+      sessionUrl = false;
+    };
+
     environment.etc."claude-code/managed-settings.json".source =
       (pkgs.formats.json { }).generate "managed-settings.json"
         cfg.managedSettings;
